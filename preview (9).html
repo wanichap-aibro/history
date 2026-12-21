@@ -1,0 +1,536 @@
+
+<div id="smp-history-game">
+  <style>
+    #smp-history-game {
+      --blue: #238AFD;
+      --light-blue: #EAF4FF;
+      --yellow: #FEAD2B;
+      --ink: #26364A;
+      --muted: #718096;
+      --line: #E3EAF2;
+      font-family: "DB Heaven Round", "Tahoma", sans-serif;
+      color: var(--ink);
+      width: 100%;
+      max-width: 850px;
+      margin: 20px auto;
+      box-sizing: border-box;
+    }
+    #smp-history-game * { box-sizing: border-box; }
+    #smp-history-game button {
+      font: inherit;
+      cursor: pointer;
+    }
+    #smp-history-game .game-shell {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 8px 30px rgba(35,138,253,.08);
+    }
+    #smp-history-game .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    #smp-history-game .brand {
+      color: var(--blue);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    #smp-history-game .tag {
+      background: var(--light-blue);
+      color: var(--blue);
+      border-radius: 30px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    #smp-history-game h2 {
+      font-size: clamp(25px,4vw,34px);
+      line-height: 1.25;
+      margin: 8px 0;
+      color: var(--ink);
+    }
+    #smp-history-game .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    #smp-history-game .instruction {
+      background: #F5F8FC;
+      border-radius: 14px;
+      padding: 16px 19px;
+      margin-bottom: 22px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    #smp-history-game .instruction strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+    #smp-history-game .instruction ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+    #smp-history-game .center {
+      text-align: center;
+      padding: 25px 10px;
+    }
+    #smp-history-game .big-number {
+      color: var(--blue);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    #smp-history-game .main-btn {
+      border: 0;
+      background: var(--blue);
+      color: white;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 17px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    #smp-history-game .main-btn:hover {
+      background: #1475E0;
+      transform: translateY(-1px);
+    }
+    #smp-history-game .main-btn:focus-visible,
+    #smp-history-game button:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+    #smp-history-game .secondary-btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    #smp-history-game .round-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+    #smp-history-game .hint {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    #smp-history-game .event-card {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 15px;
+      margin: 11px 0;
+      background: white;
+      transition: .2s;
+    }
+    #smp-history-game .event-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #smp-history-game .order-number {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: white;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+    #smp-history-game .event-heading {
+      flex: 1;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    #smp-history-game .arrows {
+      display: flex;
+      gap: 5px;
+    }
+    #smp-history-game .arrow-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--blue);
+      font-size: 19px;
+      font-weight: 800;
+    }
+    #smp-history-game .arrow-btn:disabled {
+      opacity: .25;
+      cursor: not-allowed;
+    }
+    #smp-history-game .event-title {
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 700;
+      margin-top: 11px;
+    }
+    #smp-history-game .event-card.correct {
+      border: 2px solid #35B879;
+      background: #F2FFF8;
+    }
+    #smp-history-game .event-card.wrong {
+      border: 2px solid #F07A7A;
+      background: #FFF7F7;
+    }
+    #smp-history-game .answer-icon {
+      font-size: 21px;
+      font-weight: bold;
+    }
+    #smp-history-game .answer-details {
+      border-top: 1px solid var(--line);
+      margin-top: 13px;
+      padding-top: 12px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    #smp-history-game .answer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    #smp-history-game .year-tag {
+      background: var(--light-blue);
+      color: #176AC4;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    #smp-history-game .reign-tag {
+      background: #FFF3DB;
+      color: #9B6400;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    #smp-history-game .fact {
+      margin: 9px 0;
+    }
+    #smp-history-game .source {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    #smp-history-game .source a {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+    #smp-history-game .score-box {
+      background: #F2F7FD;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    #smp-history-game .score {
+      font-size: 42px;
+      color: var(--blue);
+      font-weight: 800;
+    }
+    #smp-history-game .score-message {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    #smp-history-game .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    #smp-history-game .hidden { display: none !important; }
+    @media(max-width:600px) {
+      #smp-history-game .game-shell {
+        padding: 16px;
+        border-radius: 16px;
+      }
+      #smp-history-game .brand { font-size: 16px; }
+      #smp-history-game .subtitle { font-size: 14px; }
+      #smp-history-game .event-card { padding: 12px; }
+      #smp-history-game .event-title { font-size: 15px; }
+      #smp-history-game .instruction { padding: 13px; }
+      #smp-history-game .main-btn { width: 100%; }
+    }
+  </style>
+
+  <div class="game-shell">
+    <div class="topline">
+      <div class="brand">HISTORY TIMELINE</div>
+      <div class="tag">รัตนโกสินทร์</div>
+    </div>
+
+    <h2>เหตุการณ์ไหนเกิดก่อน?</h2>
+    <div class="subtitle">
+      ภารกิจเรียงเหตุการณ์ประวัติศาสตร์ไทย
+    </div>
+
+    <div class="instruction">
+      <strong>วิธีเล่น</strong>
+      <ol>
+        <li>กดเริ่มเล่นเพื่อสุ่มเหตุการณ์ 5 ข้อจาก 10 ข้อ</li>
+        <li>ใช้ปุ่มลูกศรเลื่อนการ์ดให้เรียงจากเก่าไปใหม่</li>
+        <li>กดตรวจคำตอบเพื่อดูคะแนน ปี พ.ศ. รัชกาล และเกร็ดความรู้</li>
+      </ol>
+    </div>
+
+    <div id="ht-start" class="center">
+      <div class="big-number">5 เหตุการณ์</div>
+      <h3>1 ภารกิจประวัติศาสตร์</h3>
+      <p class="hint">พร้อมทดสอบความจำและทักษะการเรียงลำดับเวลาแล้วหรือยัง?</p>
+      <button class="main-btn" id="ht-start-btn">
+        ▶ เริ่มเล่น
+      </button>
+    </div>
+
+    <div id="ht-game" class="hidden">
+      <div class="round-info">
+        <span id="ht-round">รอบที่ 1</span>
+        <span class="tag">5 เหตุการณ์</span>
+      </div>
+      <div class="hint">
+        เรียงจากเกิดก่อนที่สุดไว้ด้านบน ไปจนถึงเกิดหลังที่สุดด้านล่าง
+      </div>
+
+      <div id="ht-events"></div>
+
+      <div id="ht-result" class="hidden">
+        <div class="score-box">
+          <div class="score" id="ht-score">0/5</div>
+          <div class="score-message" id="ht-message"></div>
+          <p class="hint" style="margin:8px 0 0">
+            ลำดับที่ถูกต้องเรียงตามปี พ.ศ. จากน้อยไปมาก
+          </p>
+        </div>
+        <button class="main-btn" id="ht-next-btn">
+          ↻ สุ่มโจทย์รอบใหม่
+        </button>
+      </div>
+
+      <div class="actions" id="ht-actions">
+        <button class="main-btn" id="ht-check-btn">
+          ตรวจคำตอบ ✓
+        </button>
+        <button class="secondary-btn" id="ht-shuffle-btn">
+          สุ่มชุดใหม่
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const root = document.getElementById('smp-history-game');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    const bank = [
+      {
+        id:1, year:1782,
+        label:'การสถาปนากรุงรัตนโกสินทร์และย้ายราชธานีจากฝั่งธนบุรีมายังฝั่งตะวันออก',
+        reign:'รัชกาลที่ 1', date:'พ.ศ. 2325',
+        fact:'โปรดเกล้าฯ ให้สร้างพระนครแห่งใหม่ทางฝั่งตะวันออกของแม่น้ำเจ้าพระยา และยกเสาหลักเมืองในวันที่ 21 เมษายน พ.ศ. 2325 ซึ่งถือเป็นวันสถาปนากรุงรัตนโกสินทร์',
+        source:'รัฐบาลไทย',
+        url:'https://www.thaigov.go.th/th/news/163228'
+      },
+      {
+        id:2, year:1785,
+        label:'สงครามเก้าทัพ',
+        reign:'รัชกาลที่ 1', date:'พ.ศ. 2328',
+        fact:'เป็นสงครามครั้งสำคัญในช่วงต้นกรุงรัตนโกสินทร์ เมื่อกองทัพพม่ายกกำลังเข้ามาหลายเส้นทางพร้อมกัน ไทยต้องวางแผนรับศึกเพื่อป้องกันพระนครและหัวเมือง',
+        source:'กรมการศึกษานอกโรงเรียน',
+        url:'https://cmi.nfe.go.th/bookcenter/'
+      },
+      {
+        id:3, year:1855,
+        label:'การลงนามสนธิสัญญาเบาว์ริงระหว่างสยามกับอังกฤษ',
+        reign:'รัชกาลที่ 4', date:'18 เมษายน พ.ศ. 2398',
+        fact:'เป็นสนธิสัญญาทางพระราชไมตรีและการพาณิชย์ที่มีผลสำคัญต่อความสัมพันธ์ระหว่างสยามกับอังกฤษ และการค้าระหว่างประเทศ',
+        source:'สำนักหอจดหมายเหตุแห่งชาติ',
+        url:'https://www.nat.go.th/คลังความรู้/รายละเอียด/ArticleId/1538/-Bowring-Treaty'
+      },
+      {
+        id:4, year:1892,
+        label:'การปฏิรูประบบราชการส่วนกลาง โดยจัดตั้ง 12 กระทรวง',
+        reign:'รัชกาลที่ 5', date:'1 เมษายน พ.ศ. 2435',
+        fact:'มีการแบ่งหน่วยราชการส่วนกลางออกเป็น 12 กระทรวง พร้อมกำหนดหน้าที่และความรับผิดชอบให้ชัดเจน เป็นส่วนหนึ่งของการปฏิรูประบบบริหารราชการแผ่นดิน',
+        source:'กระทรวงการคลัง',
+        url:'https://www.mof.go.th/about/history/'
+      },
+      {
+        id:5, year:1905,
+        label:'การประกาศใช้พระราชบัญญัติเลิกทาส ร.ศ. 124',
+        reign:'รัชกาลที่ 5', date:'1 เมษายน พ.ศ. 2448',
+        fact:'กฎหมายกำหนดให้ลูกทาสเป็นไท และวางมาตรการลดค่าตัวทาสประเภทอื่นอย่างเป็นขั้นตอน เป็นหมุดหมายสำคัญของการยกเลิกระบบทาสในสยาม',
+        source:'กรมประชาสัมพันธ์',
+        url:'https://radiosongkhla.prd.go.th/th/content/article/detail/id/1251/iid/173759'
+      },
+      {
+        id:6, year:1917,
+        label:'สยามประกาศเข้าร่วมสงครามโลกครั้งที่ 1',
+        reign:'รัชกาลที่ 6', date:'22 กรกฎาคม พ.ศ. 2460',
+        fact:'สยามประกาศสงครามกับเยอรมนีและออสเตรีย-ฮังการี พร้อมจัดตั้งกองทหารอาสาเดินทางไปปฏิบัติภารกิจในยุโรป ส่งผลต่อสถานะของสยามในเวทีระหว่างประเทศ',
+        source:'รัฐบาลไทย',
+        url:'https://www.thaigov.go.th/th/news/171091'
+      },
+      {
+        id:7, year:1932,
+        label:'การเปลี่ยนแปลงการปกครองของสยาม จากระบอบสมบูรณาญาสิทธิราชย์สู่ระบอบรัฐธรรมนูญ',
+        reign:'รัชกาลที่ 7', date:'24 มิถุนายน พ.ศ. 2475',
+        fact:'คณะราษฎรดำเนินการเปลี่ยนแปลงการปกครอง และต่อมาในวันที่ 27 มิถุนายน มีการพระราชทานธรรมนูญการปกครองแผ่นดินสยามชั่วคราว เหตุการณ์นี้เป็นจุดเปลี่ยนสำคัญทางการเมืองไทย',
+        source:'สถาบันพระปกเกล้า',
+        url:'https://wiki.kpi.ac.th/index.php?title=24_มิถุนายน_พ.ศ._2475'
+      },
+      {
+        id:8, year:1934,
+        label:'พระองค์เจ้าอานันทมหิดลขึ้นครองราชย์เป็นพระมหากษัตริย์รัชกาลที่ 8',
+        reign:'รัชกาลที่ 8', date:'2 มีนาคม พ.ศ. 2477',
+        fact:'ภายหลังรัชกาลที่ 7 ทรงสละราชสมบัติ สภาผู้แทนราษฎรมีมติเห็นชอบให้อัญเชิญพระองค์เจ้าอานันทมหิดลขึ้นครองราชย์ ขณะมีพระชนมายุยังน้อย',
+        source:'พิพิธภัณฑ์มหาวิทยาลัยมหิดล',
+        url:'https://museum.li.mahidol.ac.th/100-yr-ananda-mahidol/young-king/'
+      },
+      {
+        id:9, year:1946,
+        label:'พระบาทสมเด็จพระเจ้าอยู่หัวภูมิพลอดุลยเดช เสด็จขึ้นครองราชย์เป็นรัชกาลที่ 9',
+        reign:'รัชกาลที่ 9', date:'9 มิถุนายน พ.ศ. 2489',
+        fact:'ภายหลังรัชกาลที่ 8 เสด็จสวรรคต สมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าภูมิพลอดุลยเดช เสด็จขึ้นครองราชย์สืบราชสันตติวงศ์',
+        source:'สำนักงานอัยการภาค 5',
+        url:'https://www1.ago.go.th/rg5/ninth-king-album/'
+      },
+      {
+        id:10, year:1969,
+        label:'การเริ่มต้นโครงการหลวง เพื่อส่งเสริมอาชีพและพัฒนาคุณภาพชีวิตชาวไทยภูเขา',
+        reign:'รัชกาลที่ 9', date:'พ.ศ. 2512',
+        fact:'เริ่มต้นจากการสนับสนุนการศึกษาทดลองปลูกไม้ผลเขตหนาว เพื่อสร้างทางเลือกในการประกอบอาชีพและลดการปลูกฝิ่น ต่อมาพัฒนาเป็นโครงการหลวง',
+        source:'มูลนิธิโครงการหลวง',
+        url:'https://www.royalproject.org/page/history/'
+      }
+    ];
+
+    let current = [];
+    let round = 0;
+    let checked = false;
+
+    const $ = id => root.querySelector('#' + id);
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for(let i=a.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+
+    function startRound() {
+      current = shuffle(bank).slice(0,5);
+      checked = false;
+      round++;
+      $('ht-start').classList.add('hidden');
+      $('ht-game').classList.remove('hidden');
+      $('ht-result').classList.add('hidden');
+      $('ht-actions').classList.remove('hidden');
+      $('ht-round').textContent = 'รอบที่ ' + round;
+      render();
+    }
+
+    function move(index,dir) {
+      const next = index + dir;
+      if(checked || next<0 || next>=current.length) return;
+      [current[index],current[next]] =
+        [current[next],current[index]];
+      render();
+    }
+
+    function render() {
+      const correct = [...current].sort((a,b)=>a.year-b.year);
+      $('ht-events').innerHTML = current.map((item,i)=>{
+        const isCorrect = checked && item.id===correct[i].id;
+        const isWrong = checked && !isCorrect;
+
+        return `
+          <div class="event-card ${isCorrect?'correct':''} ${isWrong?'wrong':''}">
+            <div class="event-top">
+              <div class="order-number">${i+1}</div>
+              <div class="event-heading">เหตุการณ์ลำดับที่ ${i+1}</div>
+              ${checked
+                ? `<span class="answer-icon">${isCorrect?'✓':'✕'}</span>`
+                : `<div class="arrows">
+                    <button class="arrow-btn" data-index="${i}" data-dir="-1"
+                      aria-label="เลื่อนขึ้น" ${i===0?'disabled':''}>↑</button>
+                    <button class="arrow-btn" data-index="${i}" data-dir="1"
+                      aria-label="เลื่อนลง" ${i===4?'disabled':''}>↓</button>
+                   </div>`
+              }
+            </div>
+            <div class="event-title">${item.label}</div>
+            ${checked?`
+              <div class="answer-details">
+                <div class="answer-tags">
+                  <span class="year-tag">${item.date}</span>
+                  <span class="reign-tag">${item.reign}</span>
+                </div>
+                <div class="fact">${item.fact}</div>
+                <div class="source">
+                  แหล่งข้อมูล: ${item.source}<br>
+                  <a href="${item.url}" target="_blank" rel="noopener noreferrer">
+                    อ่านข้อมูลเพิ่มเติม
+                  </a>
+                </div>
+              </div>
+            `:''}
+          </div>
+        `;
+      }).join('');
+
+      root.querySelectorAll('.arrow-btn').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          move(Number(btn.dataset.index),Number(btn.dataset.dir));
+        });
+      });
+    }
+
+    function checkAnswer() {
+      if(checked) return;
+      checked = true;
+
+      const correct = [...current].sort((a,b)=>a.year-b.year);
+      const score = current.reduce((sum,item,i)=>
+        sum+(item.id===correct[i].id?1:0),0
+      );
+
+      $('ht-score').textContent = score+'/5';
+      $('ht-message').textContent =
+        score===5 ? 'ยอดเยี่ยม! เรียงถูกทุกเหตุการณ์'
+        : score>=3 ? 'ทำได้ดี! ลองทบทวนอีกนิด'
+        : 'ลองเรียนรู้จากเฉลย แล้วท้าทายตัวเองอีกครั้ง';
+
+      $('ht-result').classList.remove('hidden');
+      $('ht-actions').classList.add('hidden');
+      render();
+    }
+
+    $('ht-start-btn').addEventListener('click',startRound);
+    $('ht-check-btn').addEventListener('click',checkAnswer);
+    $('ht-shuffle-btn').addEventListener('click',startRound);
+    $('ht-next-btn').addEventListener('click',startRound);
+  })();
+  </script>
+</div>
